@@ -1,0 +1,29 @@
+type Query{
+    listEtudiants:[Etudiant]
+    getEtudiantById(id:Int):Etudiant
+
+}
+
+type Mutation{
+    addEtudiant(etudiant:EtudiantDto): Etudiant
+    updateEtudiant(id:Float, etudiantDTO : EtudiantDto) : Etudiant
+    deleteEtudiant(id:Float):String
+}
+
+type Etudiant{
+    id:Int
+    nom:String
+    prenom:String
+    genre:Genre
+}
+
+input EtudiantDto{
+    nom:String
+    prenom:String
+    genre:Genre
+}
+
+enum Genre {
+    HOMME,
+    FEMME
+}
